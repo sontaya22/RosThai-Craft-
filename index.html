@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RosThai Craft (รสไทย คราฟต์) — ร้านค้าต้นแบบ & แฟ้มทรัพย์สินทางปัญญา (วิชา 307457)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif Thai, Prompt & Sarabun สำหรับงาน Editorial หรูหรา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                        serif: ['Noto Serif Thai', 'serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF8',
+                            100: '#FAF7F2',
+                            200: '#F2EBE1',
+                            300: '#E6DACB',
+                        },
+                        forest: {
+                            700: '#2E3D34',
+                            800: '#232F28',
+                            900: '#1C2520',
+                        },
+                        terracotta: {
+                            100: '#F7EDE4',
+                            200: '#EDD7C4',
+                            400: '#CE9666',
+                            500: '#B87D4B',
+                            600: '#9E6637',
+                            700: '#7D4F29',
+                        },
+                        olive: {
+                            50: '#F3F6F4',
+                            100: '#E3EAE5',
+                            500: '#556B5D',
+                            700: '#3D4F44',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #FAF7F2;
+            color: #1C2520;
+            scroll-behavior: smooth;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(184, 125, 75, 0.07) 0px, transparent 50%),
+                radial-gradient(at 100% 20%, rgba(85, 107, 93, 0.08) 0px, transparent 50%);
+        }
+        .font-editorial {
+            font-family: 'Noto Serif Thai', serif;
+        }
+        .font-sarabun {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* Subtle Organic Grain Overlay */
+        .bg-grain::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B87D4B;
+            border-radius: 9999px;
+        }
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-grain text-forest-900 antialiased selection:bg-terracotta-200 selection:text-forest-900">
+
+    <!-- Floating Academic Control Bar -->
+    <div class="bg-forest-900 text-cream-100 text-xs sm:text-sm py-2.5 px-4 border-b border-forest-700 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 text-center md:text-left">
+                <span class="bg-terracotta-500 text-white font-semibold px-2.5 py-0.5 rounded-md text-xs tracking-wide shadow-xs">307457</span>
+                <span class="font-medium text-cream-50">โครงการ 3 ชั่วโมง เปิดร้านออนไลน์อย่างรู้สิทธิฯ</span>
+                <span class="hidden xl:inline text-cream-300/70">| ทรัพย์สินทางปัญญาในธุรกิจดิจิทัล</span>
+            </div>
+            
+            <!-- Mode Switcher & Rubric Button -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <div class="flex items-center bg-forest-800 p-1 rounded-full border border-forest-700">
+                    <button id="btn-mode-store" onclick="switchViewMode('store')" class="flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all bg-terracotta-500 text-white shadow-xs">
+                        <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                        <span>โหมดหน้าร้านลูกค้า</span>
+                    </button>
+                    <button id="btn-mode-teacher" onclick="switchViewMode('teacher')" class="flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all text-cream-200 hover:text-white">
+                        <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+                        <span>โหมดตรวจงาน (ครบ 4 ชิ้นงาน)</span>
+                    </button>
+                </div>
+
+                <button onclick="toggleRubricDrawer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-forest-800 hover:bg-forest-700 text-terracotta-200 border border-forest-700 transition-all">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-terracotta-400"></i>
+                    <span>เกณฑ์ 20 คะแนน</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Collapsible 20-Point Rubric Drawer -->
+        <div id="rubric-drawer" class="hidden max-w-7xl mx-auto mt-3 pt-3 border-t border-forest-700/80 animate-fade-in">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                <div onclick="navigateTo('proposal')" class="cursor-pointer bg-forest-800/90 hover:bg-forest-700/80 border border-forest-700 p-3 rounded-xl transition-all flex items-center justify-between">
+                    <div>
+                        <span class="text-cream-300/80 block text-[11px]">ชิ้นงานที่ 1</span>
+                        <span class="font-semibold text-white">ข้อเสนอโครงการ 1 หน้า</span>
+                    </div>
+                    <span class="font-bold text-terracotta-400 text-sm bg-forest-900 px-2.5 py-1 rounded-lg">3 คะแนน</span>
+                </div>
+                <div onclick="navigateTo('storefront')" class="cursor-pointer bg-forest-800/90 hover:bg-forest-700/80 border border-forest-700 p-3 rounded-xl transition-all flex items-center justify-between">
+                    <div>
+                        <span class="text-cream-300/80 block text-[11px]">ชิ้นงานที่ 2</span>
+                        <span class="font-semibold text-white">เว็บต้นแบบเปิดใช้งานและสาธิตได้</span>
+                    </div>
+                    <span class="font-bold text-terracotta-400 text-sm bg-forest-900 px-2.5 py-1 rounded-lg">5 คะแนน</span>
+                </div>
+                <div onclick="navigateTo('ip-portfolio')" class="cursor-pointer bg-forest-800/90 hover:bg-forest-700/80 border border-forest-700 p-3 rounded-xl transition-all flex items-center justify-between">
+                    <div>
+                        <span class="text-cream-300/80 block text-[11px]">ชิ้นงานที่ 3</span>
+                        <span class="font-semibold text-white">แฟ้มวิเคราะห์ 12 ข้อ ตรงประเภทสิทธิ</span>
+                    </div>
+                    <span class="font-bold text-terracotta-400 text-sm bg-forest-900 px-2.5 py-1 rounded-lg">9 คะแนน</span>
+                </div>
+                <div onclick="navigateTo('action-plan')" class="cursor-pointer bg-forest-800/90 hover:bg-forest-700/80 border border-forest-700 p-3 rounded-xl transition-all flex items-center justify-between">
+                    <div>
+                        <span class="text-cream-300/80 block text-[11px]">ชิ้นงานที่ 4</span>
+                        <span class="font-semibold text-white">ข้อเสนอจัดลำดับความสำคัญก่อนเปิดขาย</span>
+                    </div>
+                    <span class="font-bold text-terracotta-400 text-sm bg-forest-900 px-2.5 py-1 rounded-lg">3 คะแนน</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Boutique Header -->
+    <header class="glass-nav border-b border-cream-300/80 sticky top-[78px] md:top-[46px] z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Bespoke Brand Logo (Stone Mortar & Thai Basil Leaf SVG) -->
+                <div class="flex items-center gap-3.5 cursor-pointer group" onclick="navigateTo('storefront')">
+                    <div class="w-11 h-11 rounded-2xl bg-forest-900 flex items-center justify-center shadow-sm text-terracotta-200 group-hover:bg-terracotta-600 group-hover:text-white transition-all duration-300">
+                        <!-- Custom SVG Logo: Stone Mortar & Thai Basil Leaf -->
+                        <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M6 14H22C22 19.5 18.5 23.5 14 23.5C9.5 23.5 6 19.5 6 14Z" fill="currentColor" fill-opacity="0.15"/>
+                            <path d="M5 14H23" stroke-linecap="round"/>
+                            <path d="M16.5 14L20.5 6.5" stroke-linecap="round" stroke-width="2"/>
+                            <path d="M10.5 11.5C9 9.5 10.5 6.5 13.5 7.5C13.5 10 12 11.5 10.5 11.5Z" fill="currentColor" fill-opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-editorial font-bold text-xl tracking-tight text-forest-900">RosThai</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-terracotta-700 bg-terracotta-100 border border-terracotta-200 px-2 py-0.5 rounded-full">Craft</span>
+                        </div>
+                        <p class="text-[11px] text-olive-700 tracking-wide">รสไทย คราฟต์ • Artisanal Thai Culinary Sauces</p>
+                    </div>
+                </div>
+
+                <!-- Editorial Navigation Tabs for 4 Deliverables -->
+                <nav class="hidden lg:flex items-center gap-1.5 bg-cream-200/70 p-1.5 rounded-2xl border border-cream-300/80">
+                    <button onclick="navigateTo('storefront')" id="nav-storefront" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-white text-forest-900 shadow-xs">
+                        <span class="w-5 h-5 rounded-full bg-terracotta-500 text-white text-[11px] flex items-center justify-center font-bold">2</span>
+                        <span>หน้าร้านต้นแบบ</span>
+                    </button>
+                    <button onclick="navigateTo('proposal')" id="nav-proposal" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all text-forest-700 hover:text-forest-900 hover:bg-white/60">
+                        <span class="w-5 h-5 rounded-full bg-cream-300 text-forest-900 text-[11px] flex items-center justify-center font-bold">1</span>
+                        <span>ข้อเสนอโครงการ (1 หน้า)</span>
+                    </button>
+                    <button onclick="navigateTo('ip-portfolio')" id="nav-ip-portfolio" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all text-forest-700 hover:text-forest-900 hover:bg-white/60">
+                        <span class="w-5 h-5 rounded-full bg-cream-300 text-forest-900 text-[11px] flex items-center justify-center font-bold">3</span>
+                        <span>แฟ้มวิเคราะห์ IP (12 ตัวอย่าง)</span>
+                    </button>
+                    <button onclick="navigateTo('action-plan')" id="nav-action-plan" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all text-forest-700 hover:text-forest-900 hover:bg-white/60">
+                        <span class="w-5 h-5 rounded-full bg-cream-300 text-forest-900 text-[11px] flex items-center justify-center font-bold">4</span>
+                        <span>ข้อเสนอจริงจังก่อนเปิดขาย</span>
+                    </button>
+                </nav>
+
+                <!-- Quick Order Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openOrderModal()" class="bg-forest-900 hover:bg-terracotta-600 text-cream-50 text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition-all duration-300 flex items-center gap-2 active:scale-95 cursor-pointer">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-terracotta-200"></i>
+                        <span>ทดลองสั่งซื้อ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Horizontal Tabs -->
+            <div class="flex lg:hidden items-center gap-2 overflow-x-auto py-2.5 border-t border-cream-300/60 no-scrollbar">
+                <button onclick="navigateTo('storefront')" id="m-nav-storefront" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-900 text-white">2. หน้าร้านต้นแบบ</button>
+                <button onclick="navigateTo('proposal')" id="m-nav-proposal" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-forest-800 border border-cream-300">1. ข้อเสนอโครงการ</button>
+                <button onclick="navigateTo('ip-portfolio')" id="m-nav-ip-portfolio" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-forest-800 border border-cream-300">3. แฟ้ม IP (12 ข้อ)</button>
+                <button onclick="navigateTo('action-plan')" id="m-nav-action-plan" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-forest-800 border border-cream-300">4. ข้อเสนอจริงจัง</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Teacher Mode Active Banner -->
+    <div id="teacher-banner" class="hidden bg-olive-700 text-cream-50 border-b border-olive-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <i data-lucide="eye" class="w-4 h-4 text-terracotta-200 shrink-0"></i>
+                <span><strong>โหมดตรวจงานอาจารย์เปิดใช้งานอยู่:</strong> แสดงเอกสารครบทั้ง 4 ชิ้นงานเรียงต่อเนื่องในหน้าเดียว</span>
+            </div>
+            <button onclick="switchViewMode('store')" class="text-xs underline text-terracotta-200 hover:text-white">
+                กลับสู่โหมดหน้าร้านปกติ
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 2: PROTOTYPE STOREFRONT (ชิ้นงานที่ 2: เว็บแอปต้นแบบ 1 หน้า)     -->
+        <!-- ===================================================================== -->
+        <section id="section-storefront" class="deliverable-section animate-fade-in">
+            <!-- Top Editorial Meta Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="inline-flex items-center gap-2 bg-cream-200/90 text-forest-800 border border-cream-300 px-3.5 py-1 rounded-full text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                    <span>ชิ้นงานที่ 2: เว็บแอปต้นแบบหน้าร้านออนไลน์ (เกณฑ์ 5 คะแนน)</span>
+                </div>
+                <span class="text-xs text-olive-700 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-olive-500"></i>
+                    <span>ภาพเวกเตอร์ โลโก้ และคำบรรยายทั้งหมดสร้างสรรค์ขึ้นเอง 100%</span>
+                </span>
+            </div>
+
+            <!-- Luxury Boutique Showcase Card -->
+            <div class="bg-cream-50 rounded-[2rem] shadow-sm border border-cream-300/90 overflow-hidden">
+                <!-- Slogan Ribbon -->
+                <div class="bg-forest-900 text-cream-100 px-6 py-3 text-center flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-xs sm:text-sm">
+                    <span class="font-editorial italic text-terracotta-200 tracking-wide">“รสชาติต้นตำรับไทยแท้ ปรุงง่ายระดับเชฟในทุกมื้อ”</span>
+                    <span class="hidden sm:inline text-forest-700">|</span>
+                    <span class="text-cream-200 text-xs">ปรุงง่าย ครบเครื่อง เรื่องรสไทย — โฮมเมดจากสมุนไพรสด 100% ไร้ผงชูรสและสารกันเสีย</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-10 lg:p-12 items-center">
+                    
+                    <!-- Left Column: Interactive Thai Artisanal Sauce Jar SVG Studio -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div id="bottle-stage" class="relative rounded-3xl p-6 sm:p-10 border border-cream-300/80 transition-colors duration-500 flex flex-col items-center justify-center min-h-[390px] overflow-hidden" style="background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2EBE1 100%);">
+                            
+                            <!-- Top-Left Original IP Tag -->
+                            <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-full text-[11px] font-medium text-forest-800 border border-cream-300 shadow-2xs flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-olive-500"></span>
+                                ภาพวาดขวดแก้วคอเว้ากันลื่นและฉลากต้นฉบับของร้าน (ลิขสิทธิ์ & สิทธิบัตรออกแบบ)
+                            </div>
+
+                            <!-- Interactive Artisanal Sauce Jar & Fresh Thai Herbs SVG -->
+                            <svg class="w-64 h-72 sm:w-72 sm:h-80 animate-float drop-shadow-lg" viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Soft Ambient Aura -->
+                                <circle id="svg-aura" cx="160" cy="185" r="115" fill="#F3E6D8" opacity="0.75"/>
+                                
+                                <!-- Decorative Fresh Lemongrass Stalks (Back Left) -->
+                                <g transform="rotate(-18 92 220)">
+                                    <rect x="86" y="135" width="8" height="145" rx="4" fill="#9BB58E" stroke="#556B5D" stroke-width="1.2"/>
+                                    <path d="M86 155 L94 150 M86 185 L94 180 M86 215 L94 210" stroke="#556B5D" stroke-width="1"/>
+                                    <path d="M90 135 Q82 105 74 92 Q88 110 92 135 Z" fill="#6E8F60"/>
+                                    <path d="M90 135 Q98 102 106 90 Q94 112 90 135 Z" fill="#556B5D"/>
+                                </g>
+
+                                <!-- Precision Pour-Control Cap & Gold Tamper Seal -->
+                                <rect x="132" y="84" width="56" height="20" rx="5" fill="#1C2520"/>
+                                <rect x="130" y="102" width="60" height="7" rx="2" fill="#B87D4B"/>
+                                <!-- Precision Drip Spout Detail -->
+                                <path d="M148 84 L152 76 H168 L172 84 Z" fill="#2E3D34"/>
+
+                                <!-- Ergonomic Concave Anti-Slip Glass Bottle Outer Shell (Design Patent Item 3.1) -->
+                                <path d="M136 109 H184 L188 134 C208 144 214 166 204 196 C198 214 202 232 212 254 C218 268 214 288 196 292 H124 C106 288 102 268 108 254 C118 232 122 214 116 196 C106 166 112 144 132 134 L136 109 Z" fill="#FFFFFF" fill-opacity="0.72" stroke="#B5A692" stroke-width="2"/>
+                                
+                                <!-- Artisanal Thai Sauce Fill Inside Bottle (Dynamic Fill Color) -->
+                                <path id="svg-liquid" d="M126 146 H194 C205 156 208 172 199 196 C193 214 197 232 206 252 C211 264 207 282 192 286 H128 C113 282 109 264 114 252 C123 232 127 214 121 196 C112 172 115 156 126 146 Z" fill="#8C4A27"/>
+                                
+                                <!-- Glass Specular Highlights -->
+                                <path d="M124 152 C117 168 119 182 125 198" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+                                <path d="M196 152 C203 168 201 182 195 198" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+                                <!-- Artisanal Craft Paper Label on Jar (Copyright Item 1.2) -->
+                                <rect x="122" y="176" width="76" height="84" rx="5" fill="#FAF7F2" stroke="#D6C9B8" stroke-width="1.2"/>
+                                <rect x="126" y="180" width="68" height="76" rx="3" fill="none" stroke="#B87D4B" stroke-width="0.8" stroke-dasharray="2 2"/>
+                                
+                                <!-- Brand Mark & Recipe Name on Label -->
+                                <text x="160" y="195" text-anchor="middle" fill="#1C2520" font-size="7.8" font-weight="bold" letter-spacing="0.8">ROSTHAI CRAFT</text>
+                                <line x1="138" y1="200" x2="182" y2="200" stroke="#B87D4B" stroke-width="0.8"/>
+                                <text id="svg-label-title" x="160" y="216" text-anchor="middle" fill="#7D4F29" font-size="8.2" font-weight="bold">ซอสผัดไทย</text>
+                                <text id="svg-label-sub" x="160" y="228" text-anchor="middle" fill="#3D4F44" font-size="7">มะขามเปียกโบราณ</text>
+                                <text x="160" y="247" text-anchor="middle" fill="#64748B" font-size="5.8">100% Natural Herbs • No MSG • 250g</text>
+
+                                <!-- Foreground Botanical Thai Herbs: Kaffir Lime Leaves & Dried Red Chili -->
+                                <g transform="translate(195, 245)">
+                                    <!-- Kaffir Lime Double Leaf -->
+                                    <path d="M12 28 C4 20 6 8 16 6 C24 8 24 20 12 28 Z" fill="#3D5A45" stroke="#232F28" stroke-width="1"/>
+                                    <path d="M16 42 C8 36 10 26 16 25 C22 26 24 36 16 42 Z" fill="#556B5D" stroke="#232F28" stroke-width="1"/>
+                                    <!-- Dried Red Chili -->
+                                    <path d="M24 14 Q42 22 46 44 Q36 34 22 22 Z" fill="#B93829" stroke="#7F1D1D" stroke-width="1"/>
+                                    <path d="M23 16 Q18 10 15 11" stroke="#3D4F44" stroke-width="1.8" stroke-linecap="round"/>
+                                </g>
+                            </svg>
+
+                            <!-- Interactive Preview Caption -->
+                            <div class="mt-2 bg-white/90 px-4 py-1.5 rounded-full border border-cream-300 text-xs text-forest-800 font-medium shadow-2xs">
+                                คลิกเลือกรสชาติด้านขวาเพื่อดูสีซอสและฉลากเปลี่ยนแบบเรียลไทม์
+                            </div>
+                        </div>
+
+                        <!-- Target Customer Persona Card -->
+                        <div class="bg-olive-50 border border-olive-100 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-olive-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-forest-900">กลุ่มลูกค้าเป้าหมายหลัก (Target Audience)</h4>
+                                <p class="text-xs sm:text-sm text-olive-700 font-sarabun mt-1 leading-relaxed">
+                                    <strong>คนทำงานรุ่นใหม่ในเมือง (อายุ 24–42 ปี) ชาวต่างชาติ และคนรักการทำอาหารโฮมเมด</strong> ที่อาศัยในคอนโดมิเนียม ต้องการความสะดวกรวดเร็วในการทำอาหารไทยจานโปรด แต่ยังคงความพิถีพิถันในรสชาติเครื่องแกงไทยแท้ ไม่ใส่ผงชูรสและวัตถุกันเสีย
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Product Story, Interactive Sauce Selector, Price & Order CTA -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="space-y-2.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-terracotta-100 text-terracotta-700 border border-terracotta-200 text-xs font-semibold px-3 py-1 rounded-full">
+                                    Signature Artisanal Culinary Set
+                                </span>
+                                <span class="bg-olive-50 text-olive-700 border border-olive-100 text-xs font-medium px-3 py-1 rounded-full">
+                                    สมุนไพรสดโขลกมือ • ไร้ผงชูรส 0% • ขนาด 250 g
+                                </span>
+                            </div>
+
+                            <h1 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900 leading-snug">
+                                เซ็ตซอสผัดไทยและเครื่องแกงไทยพร้อมปรุงสูตรโบราณ <span class="text-terracotta-600 block sm:inline">RosThai Craft</span>
+                            </h1>
+
+                            <p class="text-forest-700 font-sarabun text-sm sm:text-base leading-relaxed pt-1">
+                                ยกระดับมื้ออาหารที่บ้านให้หอมกลมกล่อมระดับเชฟ ด้วย<strong>ซอสและเครื่องแกงไทยโฮมเมดสูตรโบราณ</strong> คัดสรรสมุนไพรไทยออร์แกนิกสดใหม่ เคี่ยวและโขลกอย่างพิถีพิถันทุกขั้นตอน บรรจุใน<strong>ขวดแก้วคอเว้ากันลื่นพร้อมฝาเทควบคุมปริมาณ</strong> ช่วยให้ตวงปรุงง่าย รสชาติแม่นยำไม่เพี้ยนใน 5 นาที ปราศจากผงชูรส สีสังเคราะห์ และวัตถุกันเสีย
+                            </p>
+                        </div>
+
+                        <!-- 4 Culinary Craft Highlights -->
+                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="flex items-center gap-2.5 bg-white p-3.5 rounded-2xl border border-cream-300/80">
+                                <i data-lucide="sprout" class="w-4 h-4 text-olive-500 shrink-0"></i>
+                                <span class="font-medium text-forest-800">สมุนไพรออร์แกนิกสด 100%</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-white p-3.5 rounded-2xl border border-cream-300/80">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-terracotta-500 shrink-0"></i>
+                                <span class="font-medium text-forest-800">ไม่ใส่ผงชูรสและวัตถุกันเสีย</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-white p-3.5 rounded-2xl border border-cream-300/80">
+                                <i data-lucide="utensils" class="w-4 h-4 text-terracotta-500 shrink-0"></i>
+                                <span class="font-medium text-forest-800">ขวดคอเว้า & ฝาคุมปริมาณเท</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-white p-3.5 rounded-2xl border border-cream-300/80">
+                                <i data-lucide="flame" class="w-4 h-4 text-olive-500 shrink-0"></i>
+                                <span class="font-medium text-forest-800">ปรุงเสร็จพร้อมเสิร์ฟใน 5 นาที</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Sauce Recipe & Price Box -->
+                        <div class="bg-cream-100 border border-cream-300 rounded-3xl p-5 sm:p-6 space-y-5">
+                            <div class="flex items-end justify-between border-b border-cream-300/80 pb-4">
+                                <div>
+                                    <span class="text-xs text-olive-700 font-medium block">ราคาจำหน่ายมาตรฐาน (ขนาด 250 g / ปรุงได้ 4–5 จาน)</span>
+                                    <div class="flex items-baseline gap-3 mt-1">
+                                        <span class="font-editorial text-3xl sm:text-4xl font-bold text-forest-900">฿249</span>
+                                        <span class="text-sm text-stone-400 line-through">฿320</span>
+                                        <span class="text-xs font-semibold bg-terracotta-100 text-terracotta-700 px-2.5 py-0.5 rounded-full">ชุดเปิดตัวลด 22%</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-olive-700 bg-white border border-olive-100 px-3 py-1.5 rounded-full">
+                                    ปรุงสดใหม่พร้อมส่ง (In Stock)
+                                </span>
+                            </div>
+
+                            <!-- Interactive Recipe Selector (Updates Bottle SVG & Ingredients) -->
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
+                                    <label class="text-xs font-semibold text-forest-900">เลือกรสชาติสูตรโบราณ (คลิกเพื่อดูสีซอสและฉลาก):</label>
+                                    <span id="selected-scent-note" class="text-[11px] text-terracotta-700 font-medium">วัตถุดิบหลัก: มะขามเปียกเพชรบูรณ์ น้ำตาลโตนด หอมแดงเจียว</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="scent-selector">
+                                    <button type="button" onclick="selectScent(this, 'ซอสผัดไทยมะขามเปียกโบราณ (Tamarind Pad Thai Sauce)', 'ซอสผัดไทย', 'มะขามเปียกโบราณ', '#8C4A27', '#F3E6D8', 'วัตถุดิบหลัก: มะขามเปียกเพชรบูรณ์ น้ำตาลโตนด หอมแดงเจียว')" class="scent-btn active border-2 border-forest-900 bg-white text-forest-900 rounded-2xl p-3 text-left transition-all shadow-2xs cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-3 h-3 rounded-full bg-[#8C4A27] border border-amber-900"></span>
+                                            <span class="text-xs font-bold">ซอสผัดไทย</span>
+                                        </div>
+                                        <span class="text-[11px] text-olive-700 block mt-0.5">มะขามเปียกโบราณ</span>
+                                    </button>
+
+                                    <button type="button" onclick="selectScent(this, 'พริกแกงเขียวหวานโขลกมือ (Artisanal Green Curry Paste)', 'พริกแกงเขียวหวาน', 'โขลกมือสมุนไพรสด', '#3E6B48', '#E2EFE5', 'วัตถุดิบหลัก: พริกขี้หนูสวนเขียว ตะไคร้ ใบโหระพา ข่าอ่อน')" class="scent-btn border border-cream-300 bg-white/80 text-forest-700 hover:border-terracotta-400 rounded-2xl p-3 text-left transition-all cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-3 h-3 rounded-full bg-[#3E6B48] border border-emerald-900"></span>
+                                            <span class="text-xs font-bold">แกงเขียวหวาน</span>
+                                        </div>
+                                        <span class="text-[11px] text-olive-700 block mt-0.5">โขลกมือสมุนไพรสด</span>
+                                    </button>
+
+                                    <button type="button" onclick="selectScent(this, 'ซอสต้มยำกุ้งน้ำข้นสูตรชาววัง (Royal Tom Yum Chili Jam)', 'ซอสต้มยำกุ้ง', 'น้ำข้นสูตรชาววัง', '#C84B28', '#FBE7E0', 'วัตถุดิบหลัก: พริกแห้งบางช้างคั่ว ข่า ตะไคร้ ใบมะกรูด มันกุ้งแท้')" class="scent-btn border border-cream-300 bg-white/80 text-forest-700 hover:border-terracotta-400 rounded-2xl p-3 text-left transition-all cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-3 h-3 rounded-full bg-[#C84B28] border border-red-900"></span>
+                                            <span class="text-xs font-bold">ซอสต้มยำกุ้ง</span>
+                                        </div>
+                                        <span class="text-[11px] text-olive-700 block mt-0.5">น้ำข้นสูตรชาววัง</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Primary CTA Button: ทดลองสั่งซื้อ -->
+                            <div class="pt-1 flex flex-col sm:flex-row gap-3">
+                                <button onclick="openOrderModal()" class="flex-1 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold py-4 px-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2.5 text-base cursor-pointer active:scale-[0.99]">
+                                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                    <span>ทดลองสั่งซื้อสินค้า</span>
+                                </button>
+                                <button onclick="navigateTo('ip-portfolio')" class="bg-white hover:bg-cream-200/60 text-forest-900 border border-cream-300 font-medium py-4 px-5 rounded-2xl transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
+                                    <i data-lucide="file-check-2" class="w-4 h-4 text-terracotta-600"></i>
+                                    <span>ตรวจสอบสิทธิ์ IP (12 ข้อ)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Navigation Cards to Other 3 Deliverables -->
+                        <div class="pt-2">
+                            <p class="text-[11px] font-semibold text-olive-700 uppercase tracking-wider mb-2.5">เอกสารประกอบการเปิดร้าน (คลิกเพื่อดูแต่ละชิ้นงาน):</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button onclick="navigateTo('proposal')" class="text-left p-3.5 rounded-2xl bg-white hover:bg-cream-100 border border-cream-300 hover:border-terracotta-400 transition-all group cursor-pointer">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold text-terracotta-600">ชิ้นงานที่ 1 (3 คะแนน)</span>
+                                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-stone-400 group-hover:text-terracotta-600"></i>
+                                    </div>
+                                    <p class="text-xs font-semibold text-forest-900 mt-1">ข้อเสนอโครงการ 1 หน้า</p>
+                                </button>
+                                <button onclick="navigateTo('ip-portfolio')" class="text-left p-3.5 rounded-2xl bg-white hover:bg-cream-100 border border-cream-300 hover:border-terracotta-400 transition-all group cursor-pointer">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold text-terracotta-600">ชิ้นงานที่ 3 (9 คะแนน)</span>
+                                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-stone-400 group-hover:text-terracotta-600"></i>
+                                    </div>
+                                    <p class="text-xs font-semibold text-forest-900 mt-1">แฟ้มวิเคราะห์ IP 12 ตัวอย่าง</p>
+                                </button>
+                                <button onclick="navigateTo('action-plan')" class="text-left p-3.5 rounded-2xl bg-white hover:bg-cream-100 border border-cream-300 hover:border-terracotta-400 transition-all group cursor-pointer">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold text-terracotta-600">ชิ้นงานที่ 4 (3 คะแนน)</span>
+                                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-stone-400 group-hover:text-terracotta-600"></i>
+                                    </div>
+                                    <p class="text-xs font-semibold text-forest-900 mt-1">ข้อเสนอจริงจังก่อนเปิดขาย</p>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 1: EXECUTIVE PROJECT PROPOSAL (ชิ้นงานที่ 1: ข้อเสนอโครงการ 1 หน้า) -->
+        <!-- ===================================================================== -->
+        <section id="section-proposal" class="deliverable-section hidden animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="inline-flex items-center gap-2 bg-cream-200/90 text-forest-800 border border-cream-300 px-3.5 py-1 rounded-full text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                    <span>ชิ้นงานที่ 1: ข้อเสนอโครงการ 1 หน้า (Executive One-Pager — เกณฑ์ 3 คะแนน)</span>
+                </div>
+                <span class="text-xs text-olive-700">ข้อมูลร้าน กลุ่มลูกค้า ช่องทางจำหน่าย ประเด็น IP และหน้าที่สมาชิก 5 คน</span>
+            </div>
+
+            <div class="bg-cream-50 rounded-[2rem] shadow-sm border border-cream-300 p-6 sm:p-10 lg:p-12 space-y-8">
+                <!-- Executive Header -->
+                <div class="border-b border-cream-300 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-terracotta-600 uppercase tracking-[0.15em]">Executive Project Proposal</span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-forest-900 mt-1">ข้อเสนอโครงการร้านค้าออนไลน์: RosThai Craft (รสไทย คราฟต์)</h2>
+                        <p class="text-sm text-olive-700 mt-1">รายวิชา 307457 ทรัพย์สินทางปัญญาในธุรกิจดิจิทัล | แผนปฏิบัติการ 180 นาที</p>
+                    </div>
+                    <div class="bg-white border border-cream-300 px-4 py-3 rounded-2xl text-xs space-y-1 shadow-2xs">
+                        <div class="font-semibold text-forest-900">โมเดลธุรกิจ: Direct-to-Consumer (D2C) & Food Craft</div>
+                        <div class="text-terracotta-700">สินค้า: เซ็ตซอสผัดไทยและเครื่องแกงไทยพร้อมปรุง (249 บาท)</div>
+                    </div>
+                </div>
+
+                <!-- Grid: Business Concept, Customer Persona & Channels -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-cream-300/90 space-y-3">
+                        <div class="flex items-center gap-2.5 text-forest-900 font-bold text-base">
+                            <div class="w-9 h-9 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="store" class="w-4 h-4"></i>
+                            </div>
+                            <h3>1. ร้านคืออะไร & ขายอะไร?</h3>
+                        </div>
+                        <p class="text-sm text-forest-700 font-sarabun leading-relaxed">
+                            <strong>RosThai Craft (รสไทย คราฟต์)</strong> คือแบรนด์ผลิตภัณฑ์อาหารโฮมเมดระดับพรีเมียม จำหน่าย <strong>"เซ็ตซอสผัดไทยและเครื่องแกงไทยพร้อมปรุงสูตรโบราณ"</strong> (ขนาด 250 กรัม ราคา 249 บาท) ได้แก่ ซอสผัดไทยมะขามเปียกโบราณ พริกแกงเขียวหวานโขลกมือ และซอสต้มยำกุ้งน้ำข้น ผลิตจากสมุนไพรสด 100% ไร้ผงชูรสและสารกันเสีย บรรจุในขวดแก้วคอเว้ากันลื่นพร้อมฝาเทควบคุมปริมาณ
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-cream-300/90 space-y-3">
+                        <div class="flex items-center gap-2.5 text-forest-900 font-bold text-base">
+                            <div class="w-9 h-9 rounded-xl bg-olive-100 text-olive-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="user-check" class="w-4 h-4"></i>
+                            </div>
+                            <h3>2. กลุ่มลูกค้า & Pain Point ที่แก้ไข</h3>
+                        </div>
+                        <p class="text-sm text-forest-700 font-sarabun leading-relaxed">
+                            เจาะกลุ่ม<strong>คนทำงานรุ่นใหม่ในเมือง (24–42 ปี) ชาวต่างชาติ และคนรักการทำอาหาร</strong> ที่ประสบปัญหา <em>"ไม่มีเวลาเตรียมวัตถุดิบและโขลกเครื่องแกงเอง กลัวปรุงแล้วรสชาติเพี้ยน และกังวลเรื่องผงชูรส/สารกันบูดในซอสสำเร็จรูปทั่วไป"</em> สินค้าของเราช่วยให้ปรุงอาหารไทยแท้ระดับเชฟได้ใน 5 นาทีอย่างมั่นใจในความสะอาดปลอดภัย
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-cream-300/90 space-y-3">
+                        <div class="flex items-center gap-2.5 text-forest-900 font-bold text-base">
+                            <div class="w-9 h-9 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="globe" class="w-4 h-4"></i>
+                            </div>
+                            <h3>3. ช่องทางการจำหน่าย</h3>
+                        </div>
+                        <p class="text-sm text-forest-700 font-sarabun leading-relaxed">
+                            จำหน่ายผ่าน <strong>เว็บไซต์หลักของร้าน (RosThai Craft Official Store)</strong> สำหรับสั่งซื้อเซ็ตซอสและดูสูตรเมนูแนะนำ ควบคู่กับ <strong>LINE OA</strong> สำหรับลูกค้าสั่งซื้อซ้ำ และขยายฐานลูกค้าผ่าน <strong>แพลตฟอร์มเดลิเวอรี / มาร์เก็ตเพลส</strong> (GrabMart, LINE MAN Mart, Shopee Mall) เพื่อจัดส่งถึงหน้าบ้านอย่างรวดเร็ว
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Critical IP Decisions Before Launch -->
+                <div class="bg-cream-100 border border-cream-300 rounded-3xl p-6 sm:p-7 space-y-4">
+                    <div class="flex items-center gap-2.5 text-forest-900 font-bold text-base">
+                        <div class="w-9 h-9 rounded-xl bg-forest-900 text-terracotta-200 flex items-center justify-center shrink-0">
+                            <i data-lucide="scale" class="w-4 h-4"></i>
+                        </div>
+                        <h3>4. ประเด็นทรัพย์สินทางปัญญาที่ต้องตัดสินใจก่อนเปิดขายจริง</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm font-sarabun">
+                        <div class="bg-white p-5 rounded-2xl border border-cream-300/80 space-y-1.5">
+                            <span class="font-bold text-terracotta-700 block">① การจดทะเบียนเครื่องหมายการค้า (จำพวก 30)</span>
+                            <p class="text-forest-700 text-xs sm:text-sm leading-relaxed">ต้องสืบค้นความเหมือนคล้ายและยื่นจดทะเบียนชื่อแบรนด์ <strong>"RosThai Craft (รสไทย คราฟต์)"</strong> และโลโก้ครกหินใบโหระพากับกรมทรัพย์สินทางปัญญาในจำพวกสินค้าที่ 30 (ซอสและเครื่องปรุงรส) ก่อนสั่งพิมพ์ฉลากขวดล็อตแรก</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-cream-300/80 space-y-1.5">
+                            <span class="font-bold text-terracotta-700 block">② การรักษาความลับสูตรเคี่ยวและคั่วสมุนไพร</span>
+                            <p class="text-forest-700 text-xs sm:text-sm leading-relaxed">ตัดสินใจคุ้มครอง <strong>"อัตราส่วนการเคี่ยวน้ำมะขามเปียก-น้ำตาลโตนด และอุณหภูมิคั่วเครื่องเทศ"</strong> เป็นความลับทางการค้า (Trade Secret) โดยระบุบนฉลากเพียงรายการส่วนประกอบตามเกณฑ์ อย. ไม่เปิดเผยสัดส่วนจริง และทำสัญญา NDA ในครัวผลิต</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-cream-300/80 space-y-1.5">
+                            <span class="font-bold text-terracotta-700 block">③ ลิขสิทธิ์ฉลาก ฟอนต์ และสิทธิบัตรบรรจุภัณฑ์</span>
+                            <p class="text-forest-700 text-xs sm:text-sm leading-relaxed">ออกแบบภาพวาดสมุนไพรและถ่ายภาพอาหารเอง 100% ใช้ฟอนต์ที่มีสัญญาอนุญาตเชิงพาณิชย์ (Commercial License) และตรวจสอบความใหม่ของทรงขวดคอเว้ากันลื่นกับกล่องกันกระแทกก่อนเผยแพร่สู่สาธารณะ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Roles (5 Members) -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-base text-forest-900 flex items-center gap-2">
+                            <i data-lucide="users-round" class="w-5 h-5 text-terracotta-600"></i>
+                            <span>5. การแบ่งหน้าที่ความรับผิดชอบของสมาชิกกลุ่ม (5 คน)</span>
+                        </h3>
+                        <span class="text-xs text-olive-700">การทำงานร่วมกันแบบ Agile ภายในเวลา 180 นาที</span>
+                    </div>
+                    <div class="overflow-x-auto border border-cream-300 rounded-2xl bg-white">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-forest-900 text-cream-50 text-xs">
+                                    <th class="py-3.5 px-4 font-semibold">สมาชิก / บทบาท</th>
+                                    <th class="py-3.5 px-4 font-semibold">หน้าที่หลักในการสร้างร้าน</th>
+                                    <th class="py-3.5 px-4 font-semibold">ความรับผิดชอบด้านทรัพย์สินทางปัญญา</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-cream-200 font-sarabun text-xs sm:text-sm">
+                                <tr class="hover:bg-cream-50">
+                                    <td class="py-3 px-4 font-semibold text-forest-900">คนที่ 1: หัวหน้าโครงการ (Project Lead)</td>
+                                    <td class="py-3 px-4 text-forest-700">กำหนดแนวคิดร้าน กลุ่มลูกค้าเป้าหมาย วิเคราะห์ Pain Point เขียนข้อเสนอโครงการ 1 หน้า</td>
+                                    <td class="py-3 px-4 text-terracotta-700 font-medium">รับผิดชอบข้อเสนอจริงจังก่อนเปิดขาย (ชิ้นงานที่ 4)</td>
+                                </tr>
+                                <tr class="hover:bg-cream-50">
+                                    <td class="py-3 px-4 font-semibold text-forest-900">คนที่ 2: นักพัฒนาเว็บ (Web Developer)</td>
+                                    <td class="py-3 px-4 text-forest-700">พัฒนาเว็บแอปต้นแบบหน้าร้าน ระบบเปลี่ยนรสชาติซอส Interactive และระบบทดลองสั่งซื้อ</td>
+                                    <td class="py-3 px-4 text-terracotta-700 font-medium">ตรวจสอบสัญญาอนุญาตฟอนต์เชิงพาณิชย์และโค้ดเว็บ</td>
+                                </tr>
+                                <tr class="hover:bg-cream-50">
+                                    <td class="py-3 px-4 font-semibold text-forest-900">คนที่ 3: นักออกแบบแบรนด์ (Brand Designer)</td>
+                                    <td class="py-3 px-4 text-forest-700">ออกแบบโลโก้ครกหินใบโหระพา วาดภาพสมุนไพรบนฉลากขวด ถ่ายภาพอาหาร และภาพร่างขวด</td>
+                                    <td class="py-3 px-4 text-terracotta-700 font-medium">ดูแลหมวดลิขสิทธิ์ & เครื่องหมายการค้า (6 ตัวอย่าง)</td>
+                                </tr>
+                                <tr class="hover:bg-cream-50">
+                                    <td class="py-3 px-4 font-semibold text-forest-900">คนที่ 4: เชฟพัฒนาสูตร & R&D (Culinary R&D)</td>
+                                    <td class="py-3 px-4 text-forest-700">พัฒนาสูตรซอสผัดไทย พริกแกงเขียวหวาน ซอสต้มยำ กระบวนการพาสเจอร์ไรส์ และต้นทุนเกษตรกร</td>
+                                    <td class="py-3 px-4 text-terracotta-700 font-medium">ดูแลหมวดสิทธิบัตร/อนุสิทธิบัตร & ความลับทางการค้า (6 ตัวอย่าง)</td>
+                                </tr>
+                                <tr class="hover:bg-cream-50">
+                                    <td class="py-3 px-4 font-semibold text-forest-900">คนที่ 5: ฝ่ายคอนเทนต์และสาธิต (Content & Demo)</td>
+                                    <td class="py-3 px-4 text-forest-700">เขียนคำบรรยายรสชาติ วิธีปรุงใน 5 นาที ตรวจสอบความถูกต้องเอกสารและนำเสนอสาธิต 5 นาที</td>
+                                    <td class="py-3 px-4 text-terracotta-700 font-medium">ตรวจสอบสถานะความพร้อมก่อนเปิดเผยข้อมูลต่อลูกค้า</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 3: IP ANALYSIS PORTFOLIO (ชิ้นงานที่ 3: แฟ้มวิเคราะห์ 12 ตัวอย่าง) -->
+        <!-- ===================================================================== -->
+        <section id="section-ip-portfolio" class="deliverable-section hidden animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="inline-flex items-center gap-2 bg-cream-200/90 text-forest-800 border border-cream-300 px-3.5 py-1 rounded-full text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                    <span>ชิ้นงานที่ 3: แฟ้มวิเคราะห์ทรัพย์สินทางปัญญา 12 ตัวอย่าง (เกณฑ์ 9 คะแนน)</span>
+                </div>
+                <span class="text-xs text-olive-700">ครบทั้ง 4 ประเภท (ประเภทละ 3 รายการ) พร้อมภาพประกอบ แหล่งที่มา และสถานะความพร้อม</span>
+            </div>
+
+            <div class="bg-cream-50 rounded-[2rem] shadow-sm border border-cream-300 p-6 sm:p-10 space-y-6">
+                <!-- Header & Category Filter Pills -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-cream-300 pb-6">
+                    <div>
+                        <span class="text-xs font-semibold text-terracotta-600 uppercase tracking-[0.15em]">Intellectual Property Audit</span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-forest-900 mt-1">แฟ้มวิเคราะห์ทรัพย์สินทางปัญญา (12 รายการ)</h2>
+                        <p class="text-sm text-forest-700 font-sarabun mt-1">
+                            ตรวจสอบองค์ประกอบทั้งหมดของร้านอาหารโฮมเมด <strong>RosThai Craft (รสไทย คราฟต์)</strong> ครบ 4 ประเภทตามเกณฑ์การประเมินรายวิชา
+                        </p>
+                    </div>
+
+                    <!-- Interactive Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="ip-filter-group">
+                        <button onclick="filterIP('all', this)" class="ip-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-forest-900 text-white transition-all cursor-pointer">
+                            ทั้งหมด (12)
+                        </button>
+                        <button onclick="filterIP('copyright', this)" class="ip-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 transition-all cursor-pointer">
+                            1. ลิขสิทธิ์ (3)
+                        </button>
+                        <button onclick="filterIP('trademark', this)" class="ip-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100 transition-all cursor-pointer">
+                            2. เครื่องหมายการค้า (3)
+                        </button>
+                        <button onclick="filterIP('patent', this)" class="ip-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-all cursor-pointer">
+                            3. สิทธิบัตร (3)
+                        </button>
+                        <button onclick="filterIP('tradesecret', this)" class="ip-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer">
+                            4. ความลับทางการค้า (3)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Criteria Reference Bar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs bg-white p-4 rounded-2xl border border-cream-300/80">
+                    <div>
+                        <span class="font-bold text-blue-900 block">📘 ลิขสิทธิ์ (Copyright)</span>
+                        <span class="text-forest-700 font-sarabun">ระบุผลงาน ใครสร้าง สิทธิ์การใช้/ดัดแปลง และแหล่งที่มา</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-purple-900 block">🏷️ เครื่องหมายการค้า (Trademark)</span>
+                        <span class="text-forest-700 font-sarabun">ระบุวิธีแยกแยะสินค้า และผลการตรวจความคล้ายคลึงเบื้องต้น</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-amber-900 block">⚙️ สิทธิบัตร (Patent)</span>
+                        <span class="text-forest-700 font-sarabun">ระบุกลไก/รูปทรงที่คุ้มครอง เทียบของเดิม หรือสถานะยังไม่ตรวจ</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-emerald-900 block">🔒 ความลับทางการค้า (Trade Secret)</span>
+                        <span class="text-forest-700 font-sarabun">ระบุข้อมูลสำคัญทางธุรกิจ เหตุผลและมาตรการเก็บรักษาความลับ</span>
+                    </div>
+                </div>
+
+                <!-- 12 IP Cards Grid -->
+                <div id="ip-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 4: CRITICAL PRIORITY ACTION (ชิ้นงานที่ 4: ข้อเสนอจริงจัง 1 ย่อหน้า) -->
+        <!-- ===================================================================== -->
+        <section id="section-action-plan" class="deliverable-section hidden animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="inline-flex items-center gap-2 bg-cream-200/90 text-forest-800 border border-cream-300 px-3.5 py-1 rounded-full text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                    <span>ชิ้นงานที่ 4: ข้อเสนอจริงจังของร้าน 1 ย่อหน้า (เกณฑ์ 3 คะแนน)</span>
+                </div>
+                <span class="text-xs text-olive-700">จัดลำดับความสำคัญเร่งด่วนอันดับ 1 ก่อนเปิดขายจริง</span>
+            </div>
+
+            <div class="bg-cream-50 rounded-[2rem] shadow-sm border border-cream-300 p-6 sm:p-10 lg:p-12 space-y-6">
+                <div class="flex items-start gap-4 border-b border-cream-300 pb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta-100 text-terracotta-700 border border-terracotta-200 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.15em] text-terracotta-600">Priority #1 Pre-Launch Action</span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-forest-900 mt-1">
+                            การสืบค้นและยื่นคำขอจดทะเบียนเครื่องหมายการค้า "RosThai Craft (รสไทย คราฟต์)" และโลโก้ในจำพวกที่ 30
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Luxury Callout Box (1 Concise, Powerful Paragraph as Required) -->
+                <div class="bg-white border-2 border-terracotta-400/80 rounded-3xl p-6 sm:p-9 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-terracotta-500"></div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-terracotta-700 uppercase tracking-wider mb-3">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>ข้อเสนอจริงจังของร้าน (ฉบับสมบูรณ์ 1 ย่อหน้า)</span>
+                    </div>
+                    <p class="text-base sm:text-lg text-forest-900 font-sarabun leading-loose indent-8">
+                        รายการเร่งด่วนอันดับที่ 1 ที่ร้าน <strong>RosThai Craft (รสไทย คราฟต์)</strong> ต้องดำเนินการให้เสร็จสิ้นก่อนเปิดจำหน่ายจริง คือ <strong>"การสืบค้นความเหมือนคล้ายและยื่นคำขอจดทะเบียนเครื่องหมายการค้าสำหรับชื่อแบรนด์ 'RosThai Craft (รสไทย คราฟต์)' และโลโก้สัญลักษณ์ครกหินผสานใบโหระพา กับกรมทรัพย์สินทางปัญญา (DIP) ในจำพวกสินค้าที่ 30 (ซอสและเครื่องปรุงรส)"</strong> เหตุผลที่ต้องจัดลำดับความสำคัญเป็นอันดับแรกเนื่องจากชื่อแบรนด์และโลโก้เป็นอัตลักษณ์หลักที่จะต้องพิมพ์ลงบนฉลากขวดแก้วซอส กล่องบรรจุภัณฑ์กันกระแทก และยื่นขอเลขสารบบอาหาร (อย.) รวมถึงเปิดหน้าร้านบนแพลตฟอร์มเดลิเวอรีและมาร์เก็ตเพลสก่อนวางจำหน่ายจริง โดยมอบหมายให้ <strong>สมาชิกคนที่ 3 (นักออกแบบแบรนด์) ร่วมกับสมาชิกคนที่ 1 (หัวหน้าโครงการ)</strong> เป็นผู้รับผิดชอบหลักในการตรวจสอบความซ้ำซ้อนผ่านระบบฐานข้อมูลเครื่องหมายการค้าของกรมทรัพย์สินทางปัญญาและยื่นคำขอจดทะเบียนผ่านระบบ e-Filing ภายใน 7 วันก่อนสั่งผลิตบรรจุภัณฑ์ล็อตแรก ซึ่งหากละเลยไม่ดำเนินการขั้นตอนนี้ก่อนเปิดขาย แล้วปรากฏว่าชื่อหรือโลโก้ไปพ้องหรือคล้ายคลึงกับเครื่องหมายการค้าของผู้อื่นที่จดทะเบียนไว้ก่อนในกลุ่มสินค้าอาหาร ร้านจะเสี่ยงต่อการถูกฟ้องร้องดำเนินคดีฐานละเมิดเครื่องหมายการค้า ถูกสั่งระงับการจำหน่ายและถอดสินค้าออกจากแพลตฟอร์มออนไลน์ทันที รวมถึงต้องสูญเสียต้นทุนจากการรื้อทำลายสต็อกฉลากและขวดซอสที่ผลิตไปแล้วทั้งหมดและต้องเริ่มต้นขออนุญาตและสร้างแบรนด์ใหม่ซึ่งส่งผลกระทบต่อความเชื่อมั่นและสภาพคล่องของธุรกิจอย่างร้ายแรง
+                    </p>
+                </div>
+
+                <!-- 3 Key Takeaways Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div class="bg-white p-5 rounded-2xl border border-cream-300">
+                        <span class="text-xs font-bold text-terracotta-700 block mb-1">1. ทำไมต้องทำเป็นอันดับแรก?</span>
+                        <p class="text-xs sm:text-sm text-forest-700 font-sarabun leading-relaxed">เพราะชื่อและโลโก้ต้องใช้พิมพ์ฉลากขวดซอส ยื่นขอ อย. และลงขายบนมาร์เก็ตเพลส หากต้องเปลี่ยนภายหลังจะเสียทั้งต้นทุนการผลิตและเวลา</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-cream-300">
+                        <span class="text-xs font-bold text-olive-700 block mb-1">2. ใครเป็นผู้รับผิดชอบหลัก?</span>
+                        <p class="text-xs sm:text-sm text-forest-700 font-sarabun leading-relaxed">สมาชิกคนที่ 3 (นักออกแบบแบรนด์) ร่วมกับสมาชิกคนที่ 1 (หัวหน้าโครงการ) ดำเนินการสืบค้นในระบบ DIP จำพวกที่ 30 และยื่นจดทะเบียน</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-cream-300">
+                        <span class="text-xs font-bold text-rose-700 block mb-1">3. ผลกระทบหากไม่จัดการ?</span>
+                        <p class="text-xs sm:text-sm text-forest-700 font-sarabun leading-relaxed">เสี่ยงถูกฟ้องละเมิดเครื่องหมายการค้า ถูกสั่งถอดสินค้าออกจากแอปเดลิเวอรี และต้องทำลายสต็อกขวดซอสที่ติดฉลากไปแล้วทั้งหมด</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Boutique Footer -->
+    <footer class="bg-forest-900 text-cream-300 py-10 mt-16 border-t border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="font-editorial text-base font-bold text-white">RosThai Craft (รสไทย คราฟต์)</span>
+                <span class="text-forest-700">|</span>
+                <span>รายวิชา 307457 ทรัพย์สินทางปัญญาในธุรกิจดิจิทัล</span>
+            </div>
+            <div class="text-cream-300/70">
+                ผลงานต้นฉบับ 100% สำหรับการสาธิตและส่งงานโครงการ 3 ชั่วโมง
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE DEMO CHECKOUT MODAL (ปุ่ม "ทดลองสั่งซื้อ" ตามโจทย์ชิ้นงานที่ 2) -->
+    <!-- ===================================================================== -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-900/65 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-cream-50 rounded-3xl max-w-lg w-full shadow-2xl border border-cream-300 overflow-hidden animate-fade-in my-8">
+            <!-- Modal Header -->
+            <div class="bg-forest-900 text-cream-50 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-terracotta-400"></i>
+                    <h3 class="font-editorial font-bold text-base sm:text-lg">ทดลองสั่งซื้อสินค้า (Demo Checkout)</h3>
+                </div>
+                <button onclick="closeOrderModal()" class="text-cream-300 hover:text-white p-1 rounded-lg cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Checkout Form -->
+            <form id="demo-order-form" onsubmit="submitDemoOrder(event)" class="p-6 space-y-4">
+                <!-- Selected Item Summary -->
+                <div class="bg-white border border-cream-300 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-forest-900 block">RosThai Craft Artisanal Sauce (250 g)</span>
+                        <span id="modal-scent-display" class="text-xs text-terracotta-700 font-medium">สูตร: ซอสผัดไทยมะขามเปียกโบราณ</span>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="font-editorial font-bold text-forest-900 text-lg" id="modal-total-price">฿249</span>
+                        <span class="block text-[11px] text-olive-700">จัดส่งควบคุมอุณหภูมิ</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-forest-800 mb-1">ชื่อ-นามสกุลผู้รับ (ข้อมูลจำลอง) *</label>
+                        <input type="text" id="cust-name" required value="คุณปิยะธิดา วงศ์สุวรรณ" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:border-terracotta-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-forest-800 mb-1">เบอร์โทรศัพท์ติดต่อ *</label>
+                        <input type="tel" id="cust-phone" required value="086-987-6543" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:border-terracotta-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-forest-800 mb-1">เลือกชุดสินค้า (Set) *</label>
+                        <select id="cust-qty" onchange="updateModalPrice()" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:border-terracotta-500">
+                            <option value="1">1 ขวดเดี่ยว (฿249)</option>
+                            <option value="2">เซ็ตคู่ 2 ขวด (฿498)</option>
+                            <option value="3">เซ็ตครบ 3 รสชาติ (฿747)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-forest-800 mb-1">วิธีชำระเงินจำลอง</label>
+                        <select id="cust-payment" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:border-terracotta-500">
+                            <option value="Thai QR PromptPay">Thai QR PromptPay</option>
+                            <option value="บัตรเครดิต / เดบิต">บัตรเครดิต / เดบิต</option>
+                            <option value="เก็บเงินปลายทาง (COD)">เก็บเงินปลายทาง (COD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-forest-800 mb-1">ที่อยู่จัดส่งสินค้า *</label>
+                    <textarea id="cust-address" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:border-terracotta-500">88/12 คอนโดโนเบิล รีไฟน์ ซ.สุขุมวิท 26 แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110</textarea>
+                </div>
+
+                <div class="bg-cream-200/70 p-3 rounded-xl border border-cream-300 text-[11px] text-forest-700 flex items-start gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-terracotta-600 shrink-0 mt-0.5"></i>
+                    <span>หมายเหตุ: แบบฟอร์มนี้สร้างขึ้นเพื่อสาธิตขั้นตอนการสั่งซื้อในรายวิชา 307457 ไม่มีการเรียกเก็บเงินจริง</span>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="button" onclick="closeOrderModal()" class="flex-1 py-3 px-4 rounded-xl border border-cream-300 bg-white text-forest-800 text-sm font-medium hover:bg-cream-100 cursor-pointer">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm cursor-pointer">
+                        ยืนยันคำสั่งซื้อจำลอง
+                    </button>
+                </div>
+            </form>
+
+            <!-- Order Confirmation Receipt Box (Replaces alert() cleanly) -->
+            <div id="demo-order-success" class="hidden p-6 sm:p-8 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                </div>
+                <div>
+                    <span class="bg-olive-100 text-olive-700 text-xs font-bold px-3 py-1 rounded-full">สั่งซื้อสำเร็จ (Order Confirmed)</span>
+                    <h4 class="font-editorial text-xl font-bold text-forest-900 mt-2">ขอบคุณที่สั่งซื้อกับ RosThai Craft (รสไทย คราฟต์)</h4>
+                    <p class="text-xs text-olive-700 mt-1">ระบบได้บันทึกข้อมูลคำสั่งซื้อจำลองของคุณเรียบร้อยแล้ว</p>
+                </div>
+                
+                <div id="order-receipt-box" class="bg-white border border-cream-300 rounded-2xl p-4 text-left text-xs space-y-2 font-sarabun shadow-2xs">
+                    <!-- Receipt details injected here -->
+                </div>
+
+                <button onclick="closeOrderModal()" class="w-full py-3.5 px-4 rounded-2xl bg-forest-900 hover:bg-terracotta-600 text-white text-sm font-semibold transition-colors cursor-pointer">
+                    กลับสู่หน้าร้านค้า
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC: INTERACTIVE SAUCE JAR, 12 IP ITEMS & VIEW MODES     -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. ข้อมูลแฟ้มวิเคราะห์ทรัพย์สินทางปัญญา 12 ตัวอย่าง (ครบ 4 หมวด หมวดละ 3 รายการ สำหรับธุรกิจอาหาร RosThai Craft)
+        const ipPortfolioData = [
+            // --- หมวดที่ 1: ลิขสิทธิ์ (Copyright) 3 ตัวอย่าง ---
+            {
+                id: 1,
+                category: 'copyright',
+                categoryLabel: '1. ลิขสิทธิ์ (Copyright)',
+                badgeColor: 'bg-blue-50 text-blue-900 border-blue-200',
+                title: '1.1 ภาพถ่ายอาหารและเซ็ตการจัดจาน (Food Styling Photography)',
+                sourceBadge: 'สร้างเอง (ถ่ายภาพเองโดยทีมงาน)',
+                sourceColor: 'bg-emerald-100 text-emerald-900',
+                statusBadge: 'พร้อมเปิดเผยต่อลูกค้า',
+                statusColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#F0F5FA"/>
+                        <ellipse cx="110" cy="54" rx="54" ry="26" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+                        <ellipse cx="110" cy="54" rx="40" ry="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+                        <path d="M90 52 Q110 42 130 52 Q112 62 90 52 Z" fill="#D97706"/>
+                        <circle cx="152" cy="24" r="10" fill="#10B981"/>
+                        <path d="M148 24 L151 27 L157 21" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>`,
+                description: 'ผลงานภาพถ่ายการจัดจานผัดไทย แกงเขียวหวาน และต้มยำกุ้ง รวมถึงภาพจัดแสงขวดซอสในสตูดิโอ ถ่ายทำและตกแต่งภาพโดยสมาชิกคนที่ 3 ของทีม ร้านเป็นเจ้าของลิขสิทธิ์แต่เพียงผู้เดียว สามารถนำไปใช้โฆษณาบนเว็บไซต์และโซเชียลมีเดียได้โดยไม่ละเมิดสิทธิ์ผู้อื่น'
+            },
+            {
+                id: 2,
+                category: 'copyright',
+                categoryLabel: '1. ลิขสิทธิ์ (Copyright)',
+                badgeColor: 'bg-blue-50 text-blue-900 border-blue-200',
+                title: '1.2 ภาพวาดลายเส้นสมุนไพรไทยและกราฟิกฉลากขวดซอส',
+                sourceBadge: 'สร้างเอง (ออกแบบเองในทีม)',
+                sourceColor: 'bg-emerald-100 text-emerald-900',
+                statusBadge: 'พร้อมเปิดเผยต่อลูกค้า',
+                statusColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#F0F5FA"/>
+                        <rect x="65" y="14" width="90" height="72" rx="6" fill="#FAF7F2" stroke="#B87D4B" stroke-width="1.8"/>
+                        <rect x="71" y="20" width="78" height="60" rx="3" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3 2"/>
+                        <path d="M104 34 C96 44 98 54 108 60 C116 54 116 42 104 34 Z" fill="#60A5FA"/>
+                        <path d="M114 44 Q126 50 128 64 Q120 56 114 44 Z" fill="#EF4444"/>
+                        <line x1="85" y1="72" x2="135" y2="72" stroke="#1E40AF" stroke-width="2"/>
+                    </svg>`,
+                description: 'งานศิลปกรรมภาพวาดลายเส้นพริกแห้ง ตะไคร้ ใบมะกรูด และกราฟิกตกแต่งบนฉลากขวดซอสทั้ง 3 รสชาติ วาดขึ้นใหม่ทั้งหมดโดยนักออกแบบของร้าน ร้านมีสิทธิ์เด็ดขาดในการสั่งพิมพ์ฉลาก ดัดแปลงสีตามสูตรซอส และห้ามบุคคลภายนอกลอกเลียนแบบ'
+            },
+            {
+                id: 3,
+                category: 'copyright',
+                categoryLabel: '1. ลิขสิทธิ์ (Copyright)',
+                badgeColor: 'bg-blue-50 text-blue-900 border-blue-200',
+                title: '1.3 ฟอนต์ตัวอักษรภาษาไทยบนฉลากและเว็บไซต์',
+                sourceBadge: 'สัญญาอนุญาตเชิงพาณิชย์ (Commercial License)',
+                sourceColor: 'bg-sky-100 text-sky-900',
+                statusBadge: 'พร้อมเปิดเผยต่อลูกค้า',
+                statusColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#F0F5FA"/>
+                        <rect x="44" y="18" width="132" height="64" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+                        <text x="110" y="48" text-anchor="middle" fill="#1E3A8A" font-size="16" font-weight="bold">ก ข ค • รสไทย</text>
+                        <text x="110" y="68" text-anchor="middle" fill="#2563EB" font-size="8.5">OFL / Commercial Font License Verified</text>
+                    </svg>`,
+                description: 'ชุดแบบอักษร (Font) ที่ใช้พิมพ์ชื่อเมนูบนฉลากขวดซอสและหน้าเว็บไซต์ ดาวน์โหลดจาก Google Fonts (Noto Serif Thai / Prompt) ภายใต้สัญญาอนุญาต SIL Open Font License (OFL) ซึ่งอนุญาตให้ใช้งานเชิงพาณิชย์ พิมพ์บรรจุภัณฑ์ และเผยแพร่บนเว็บได้ฟรีอย่างถูกต้องตามกฎหมายโดยไม่ละเมิดลิขสิทธิ์ผู้สร้างฟอนต์'
+            },
+
+            // --- หมวดที่ 2: เครื่องหมายการค้า (Trademark) 3 ตัวอย่าง ---
+            {
+                id: 4,
+                category: 'trademark',
+                categoryLabel: '2. เครื่องหมายการค้า (Trademark)',
+                badgeColor: 'bg-purple-50 text-purple-900 border-purple-200',
+                title: '2.1 ชื่อแบรนด์ "RosThai Craft (รสไทย คราฟต์)"',
+                sourceBadge: 'สร้างสรรค์ขึ้นใหม่ (คำประดิษฐ์)',
+                sourceColor: 'bg-emerald-100 text-emerald-900',
+                statusBadge: 'อยู่ระหว่างสืบค้นจำพวกที่ 30',
+                statusColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#F8F5FC"/>
+                        <rect x="26" y="24" width="168" height="52" rx="26" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.8"/>
+                        <text x="110" y="48" text-anchor="middle" fill="#581C87" font-size="13" font-weight="bold">RosThai Craft™</text>
+                        <text x="110" y="64" text-anchor="middle" fill="#7E22CE" font-size="9.5">รสไทย คราฟต์ • Class 30</text>
+                    </svg>`,
+                description: 'ชื่อแบรนด์ที่ผสานคำว่า RosThai (รสไทย) และ Craft (งานคราฟต์พิถีพิถัน) ช่วยให้ลูกค้าแยกแยะซอสโฮมเมดของร้านออกจากซอสอุตสาหกรรมทั่วไปได้ชัดเจน ปัจจุบันอยู่ระหว่างสืบค้นความเหมือนคล้ายในฐานข้อมูลกรมทรัพย์สินทางปัญญา จำพวกสินค้าที่ 30 (ซอสและเครื่องปรุงรส) ก่อนยื่นจดทะเบียน'
+            },
+            {
+                id: 5,
+                category: 'trademark',
+                categoryLabel: '2. เครื่องหมายการค้า (Trademark)',
+                badgeColor: 'bg-purple-50 text-purple-900 border-purple-200',
+                title: '2.2 โลโก้สัญลักษณ์ครกหินและใบโหระพาลายเส้นมินิมอล',
+                sourceBadge: 'ออกแบบเองโดยทีมงาน',
+                sourceColor: 'bg-emerald-100 text-emerald-900',
+                statusBadge: 'อยู่ระหว่างสืบค้นฐานข้อมูล DIP',
+                statusColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#F8F5FC"/>
+                        <circle cx="110" cy="50" r="32" fill="#1C2520"/>
+                        <path d="M96 50H124C124 60 118 67 110 67C102 67 96 60 96 50Z" stroke="#EDD7C4" stroke-width="2"/>
+                        <path d="M94 50H126" stroke="#EDD7C4" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M114 50L121 36" stroke="#B87D4B" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M104 45C101 41 104 36 109 38C109 42 106 45 104 45Z" fill="#B87D4B"/>
+                    </svg>`,
+                description: 'เครื่องหมายรูปภาพสัญลักษณ์ครกหินโบราณผสานใบโหระพาลายเส้นมินิมอล สื่อถึงการโขลกเครื่องแกงสดด้วยมือ ใช้ประทับบนฝาขวด ฉลาก และโปรไฟล์ร้านค้าออนไลน์ ออกแบบขึ้นใหม่ทั้งหมดโดยทีมงานและอยู่ระหว่างสืบค้นฐานข้อมูลกรมทรัพย์สินทางปัญญาเพื่อป้องกันความคล้ายคลึงกับตราอาหารอื่น'
+            },
+            {
+                id: 6,
+                category: 'trademark',
+                categoryLabel: '2. เครื่องหมายการค้า (Trademark)',
+                badgeColor: 'bg-purple-50 text-purple-900 border-purple-200',
+                title: '2.3 สโลแกน "ปรุงง่าย ครบเครื่อง เรื่องรสไทย"',
+                sourceBadge: 'สร้างสรรค์ขึ้นใหม่ (คิดคำขวัญเอง)',
+                sourceColor: 'bg-emerald-100 text-emerald-900',
+                statusBadge: 'ตรวจสอบเบื้องต้นแล้วไม่ซ้ำ',
+                statusColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#F8F5FC"/>
+                        <path d="M26 26 H194 V64 H120 L110 76 L100 64 H26 Z" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.8"/>
+                        <text x="110" y="50" text-anchor="middle" fill="#6B21A8" font-size="11" font-weight="bold">“ปรุงง่าย ครบเครื่อง เรื่องรสไทย”</text>
+                    </svg>`,
+                description: 'คำขวัญประจำแบรนด์ที่สื่อถึงจุดขายหลักด้านความสะดวกรวดเร็วและรสชาติเครื่องแกงที่ครบเครื่องตามตำรับไทย ช่วยสร้างการจดจำและแยกความแตกต่างจากเครื่องปรุงรสทั่วไป ตรวจสอบเบื้องต้นแล้วไม่ซ้ำกับเครื่องหมายการค้าในกลุ่มอาหาร'
+            },
+
+            // --- หมวดที่ 3: สิทธิบัตร / อนุสิทธิบัตร (Patent / Petty Patent) 3 ตัวอย่าง ---
+            {
+                id: 7,
+                category: 'patent',
+                categoryLabel: '3. สิทธิบัตร (Design Patent)',
+                badgeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                title: '3.1 การออกแบบรูปทรงขวดแก้วคอเว้ากันลื่นและฝาเทซอสควบคุมปริมาณ',
+                sourceBadge: 'ภาพร่างแนวคิด (Sketch)',
+                sourceColor: 'bg-sky-100 text-sky-900',
+                statusBadge: 'ยังไม่ได้ตรวจสอบความใหม่ในฐานข้อมูลสิทธิบัตร',
+                statusColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#FEF9EC"/>
+                        <rect x="98" y="18" width="24" height="8" rx="2" fill="#D97706"/>
+                        <path d="M98 26 H122 L126 36 C134 42 134 52 128 62 C125 68 128 74 132 82 H88 C92 74 95 68 92 62 C86 52 86 42 94 36 L98 26 Z" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+                        <path d="M74 52 H86 M134 52 H146" stroke="#B45309" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        <text x="110" y="94" text-anchor="middle" fill="#92400E" font-size="7.8">ภาพร่างขวดคอเว้ากันลื่น (ยังไม่ตรวจฐานข้อมูล)</text>
+                    </svg>`,
+                description: 'ต้องการคุ้มครองรูปลักษณ์ภายนอกของขวดแก้วที่มีส่วนเว้าเข้ารับนิ้วมือกันลื่นขณะทำครัวร่วมกับฝาเทควบคุมปริมาณซอส ภายใต้สิทธิบัตรการออกแบบผลิตภัณฑ์ ปัจจุบันเป็นภาพร่างแนวคิดของทีม ซึ่งยังไม่ได้ตรวจสอบความใหม่ในฐานข้อมูลสิทธิบัตรก่อนพิจารณายื่นคำขอ'
+            },
+            {
+                id: 8,
+                category: 'patent',
+                categoryLabel: '3. อนุสิทธิบัตร (Petty Patent)',
+                badgeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                title: '3.2 กระบวนการพาสเจอร์ไรส์อุณหภูมิต่ำคงความหอมของสมุนไพร',
+                sourceBadge: 'ภาพร่างผังกระบวนการผลิต (Sketch)',
+                sourceColor: 'bg-sky-100 text-sky-900',
+                statusBadge: 'ยังไม่ได้ตรวจสอบเปรียบเทียบกับงานที่ปรากฏอยู่ก่อน',
+                statusColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#FEF9EC"/>
+                        <rect x="28" y="28" width="46" height="36" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+                        <rect x="87" y="28" width="46" height="36" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+                        <rect x="146" y="28" width="46" height="36" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+                        <path d="M74 46 H87 M133 46 H146" stroke="#B45309" stroke-width="2"/>
+                        <text x="51" y="49" text-anchor="middle" fill="#92400E" font-size="7.5" font-weight="bold">Low-Heat</text>
+                        <text x="110" y="49" text-anchor="middle" fill="#92400E" font-size="7.5" font-weight="bold">Aroma Lock</text>
+                        <text x="169" y="49" text-anchor="middle" fill="#92400E" font-size="7.5" font-weight="bold">Rapid Cool</text>
+                        <text x="110" y="82" text-anchor="middle" fill="#92400E" font-size="7.8">ภาพร่างผังกระบวนการผลิต (ยังไม่ตรวจงานเดิม)</text>
+                    </svg>`,
+                description: 'ต้องการคุ้มครองขั้นตอนการฆ่าเชื้อแบบพาสเจอร์ไรส์อุณหภูมิต่ำสลับการลดอุณหภูมิฉับพลันเพื่อยืดอายุซอสโดยไม่ใช้วัตถุกันเสียและยังคงกลิ่นน้ำมันหอมระเหยจากสมุนไพรสด ปัจจุบันเป็นภาพร่างผังกระบวนการผลิตและยังไม่ได้ตรวจสอบเปรียบเทียบกับงานที่ปรากฏอยู่ก่อน'
+            },
+            {
+                id: 9,
+                category: 'patent',
+                categoryLabel: '3. อนุสิทธิบัตร (Petty Patent)',
+                badgeColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                title: '3.3 กล่องบรรจุภัณฑ์กันกระแทกพับขึ้นรูปชิ้นเดียวสำหรับส่งไปรษณีย์',
+                sourceBadge: 'ภาพร่างโครงสร้างกล่อง (Sketch)',
+                sourceColor: 'bg-sky-100 text-sky-900',
+                statusBadge: 'ยังไม่ได้ตรวจสอบเปรียบเทียบกับงานที่ปรากฏอยู่ก่อน',
+                statusColor: 'bg-amber-50 text-amber-900 border-amber-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#FEF9EC"/>
+                        <rect x="64" y="20" width="92" height="54" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+                        <path d="M64 36 H156 M64 58 H156" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="3 2"/>
+                        <rect x="96" y="26" width="28" height="42" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+                        <text x="110" y="88" text-anchor="middle" fill="#92400E" font-size="7.8">ภาพร่างโครงสร้างพับล็อกขวด (ยังไม่ตรวจงานเดิม)</text>
+                    </svg>`,
+                description: 'ต้องการคุ้มครองโครงสร้างการพับกระดาษลูกฟูกชิ้นเดียวที่เกิดช่องล็อกคอด้านในเพื่อกันขวดแก้วแตกขณะขนส่งเดลิเวอรีโดยไม่ต้องใช้พลาสติกกันกระแทก ปัจจุบันอยู่ในขั้นภาพร่างโครงสร้างกล่องและยังไม่ได้ตรวจสอบเปรียบเทียบกับงานที่ปรากฏอยู่ก่อน'
+            },
+
+            // --- หมวดที่ 4: ความลับทางการค้า (Trade Secret) 3 ตัวอย่าง ---
+            {
+                id: 10,
+                category: 'tradesecret',
+                categoryLabel: '4. ความลับทางการค้า (Trade Secret)',
+                badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+                title: '4.1 สูตรอัตราส่วนการเคี่ยวน้ำมะขามเปียก น้ำตาลโตนด และสมุนไพร',
+                sourceBadge: 'คิดค้นเองภายในร้าน (Recipe Formulation)',
+                sourceColor: 'bg-rose-100 text-rose-900',
+                statusBadge: 'ห้ามเปิดเผยต่อลูกค้า (เข้ารหัส & NDA)',
+                statusColor: 'bg-rose-50 text-rose-800 border-rose-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#ECFDF5"/>
+                        <rect x="68" y="20" width="84" height="60" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+                        <path d="M101 46 V38 A9 9 0 0 1 119 38 V46" stroke="#059669" stroke-width="2.5"/>
+                        <rect x="95" y="46" width="30" height="24" rx="5" fill="#059669"/>
+                        <circle cx="110" cy="57" r="2.8" fill="white"/>
+                    </svg>`,
+                description: 'สัดส่วนกรัมต่อลิตรของการเคี่ยวน้ำมะขามเปียก น้ำตาลโตนดแท้ และเครื่องแกงทั้ง 3 สูตร ซึ่งเป็นหัวใจสำคัญที่ทำให้รสชาติกลมกล่อมเป็นเอกลักษณ์ ร้านเลือกเก็บรักษาเป็นความลับทางการค้าโดยจัดเก็บแยกไฟล์เข้ารหัส จำกัดสิทธิ์เข้าถึงเฉพาะเชฟหลักและหัวหน้าทีม พร้อมทำสัญญา NDA'
+            },
+            {
+                id: 11,
+                category: 'tradesecret',
+                categoryLabel: '4. ความลับทางการค้า (Trade Secret)',
+                badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+                title: '4.2 อุณหภูมิและระยะเวลาการคั่วเครื่องเทศแต่ละชนิดก่อนบด',
+                sourceBadge: 'พัฒนาจากการทดลองในครัว (Cooking Technique)',
+                sourceColor: 'bg-rose-100 text-rose-900',
+                statusBadge: 'ห้ามเปิดเผยต่อลูกค้า (เผยเฉพาะวิธีอุ่นใช้งาน)',
+                statusColor: 'bg-rose-50 text-rose-800 border-rose-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#ECFDF5"/>
+                        <circle cx="110" cy="50" r="28" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+                        <path d="M110 34 V50 L121 56" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="110" y="90" text-anchor="middle" fill="#065F46" font-size="8" font-weight="bold">Roasting Temp & Timing Log</text>
+                    </svg>`,
+                description: 'ตารางควบคุมอุณหภูมิและเวลาการคั่วพริกแห้ง หอมแดง กระเทียม และลูกผักชีแยกทีละชนิดเพื่อให้ได้กลิ่นหอมลึกโดยไม่ขมไหม้ เป็นเทคนิคเฉพาะที่พัฒนาจากการทดลองในครัว ร้านจึงปกปิดเป็นความลับทางการค้าและเปิดเผยบนฉลากเฉพาะขั้นตอนการอุ่นปรุงอาหารสำหรับลูกค้าเท่านั้น'
+            },
+            {
+                id: 12,
+                category: 'tradesecret',
+                categoryLabel: '4. ความลับทางการค้า (Trade Secret)',
+                badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+                title: '4.3 รายชื่อและแหล่งวัตถุดิบเกษตรกรสวนมะขามและพริกออร์แกนิกเฉพาะถิ่น',
+                sourceBadge: 'คัดเลือกโดยฝ่ายจัดซื้อ (Supplier & Cost List)',
+                sourceColor: 'bg-rose-100 text-rose-900',
+                statusBadge: 'ห้ามเปิดเผยต่อลูกค้า (แสดงเฉพาะแหล่งกำเนิดรวม)',
+                statusColor: 'bg-rose-50 text-rose-800 border-rose-200',
+                svgIllustration: `
+                    <svg class="w-full h-28" viewBox="0 0 220 100" fill="none">
+                        <rect width="220" height="100" rx="14" fill="#ECFDF5"/>
+                        <rect x="52" y="18" width="116" height="64" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+                        <line x1="68" y1="35" x2="122" y2="35" stroke="#047857" stroke-width="3"/>
+                        <rect x="130" y="30" width="24" height="10" rx="2" fill="#FECDD3"/>
+                        <line x1="68" y1="50" x2="114" y2="50" stroke="#6EE7B7" stroke-width="3"/>
+                        <rect x="130" y="45" width="24" height="10" rx="2" fill="#FECDD3"/>
+                        <line x1="68" y1="65" x2="118" y2="65" stroke="#6EE7B7" stroke-width="3"/>
+                        <rect x="130" y="60" width="24" height="10" rx="2" fill="#FECDD3"/>
+                    </svg>`,
+                description: 'รายชื่อเกษตรกรคู่สัญญาผู้ปลูกมะขามเปียกเพชรบูรณ์ พริกบางช้าง และสมุนไพรออร์แกนิก รวมถึงตารางต้นทุนรับซื้อที่ทำให้ได้วัตถุดิบคุณภาพสูงในราคาที่แข่งขันได้ หากเปิดเผยคู่แข่งอาจติดต่อตัดหน้าซื้อวัตถุดิบ จึงปกปิดข้อมูลติดต่อและราคาไว้เป็นความลับทางการค้า โดยสื่อสารการตลาดเพียงแหล่งกำเนิดวัตถุดิบโดยรวม'
+            }
+        ];
+
+        // 2. Render IP Portfolio Cards
+        function renderIPCards(filterCategory = 'all') {
+            const container = document.getElementById('ip-cards-container');
+            const filtered = filterCategory === 'all' 
+                ? ipPortfolioData 
+                : ipPortfolioData.filter(item => item.category === filterCategory);
+
+            container.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-3xl border border-cream-300 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-terracotta-400 transition-all duration-300">
+                    <div>
+                        <!-- Top Badges Bar -->
+                        <div class="px-4 py-3 border-b border-cream-200 bg-cream-50/80 flex flex-wrap items-center justify-between gap-1.5">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${item.badgeColor}">
+                                ${item.categoryLabel}
+                            </span>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${item.sourceColor}">
+                                ${item.sourceBadge}
+                            </span>
+                        </div>
+
+                        <!-- Custom SVG Sketch / Diagram -->
+                        <div class="p-4 pb-2">
+                            ${item.svgIllustration}
+                        </div>
+
+                        <!-- Title & Detailed Analysis -->
+                        <div class="px-5 py-3 space-y-2">
+                            <h3 class="font-bold text-forest-900 text-sm sm:text-base leading-snug">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-forest-700 font-sarabun leading-relaxed">
+                                ${item.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Footer Readiness Status -->
+                    <div class="px-5 py-3.5 bg-cream-50/70 border-t border-cream-200 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-olive-700 font-medium shrink-0">สถานะ:</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border text-right ${item.statusColor}">
+                            ${item.statusBadge}
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterIP(category, btnElement) {
+            document.querySelectorAll('.ip-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-forest-900', 'text-white');
+            });
+            btnElement.classList.add('bg-forest-900', 'text-white');
+            renderIPCards(category);
+        }
+
+        // 3. View Mode, Rubric Drawer & Tab Navigation
+        let currentMode = 'store';
+        let currentSection = 'storefront';
+
+        function toggleRubricDrawer() {
+            const drawer = document.getElementById('rubric-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function switchViewMode(mode) {
+            currentMode = mode;
+            const btnStore = document.getElementById('btn-mode-store');
+            const btnTeacher = document.getElementById('btn-mode-teacher');
+            const teacherBanner = document.getElementById('teacher-banner');
+            const sections = document.querySelectorAll('.deliverable-section');
+
+            if (mode === 'teacher') {
+                btnTeacher.classList.add('bg-olive-500', 'text-white', 'shadow-xs');
+                btnTeacher.classList.remove('text-cream-200');
+                btnStore.classList.remove('bg-terracotta-500', 'text-white', 'shadow-xs');
+                btnStore.classList.add('text-cream-200');
+                
+                teacherBanner.classList.remove('hidden');
+                sections.forEach(sec => sec.classList.remove('hidden'));
+            } else {
+                btnStore.classList.add('bg-terracotta-500', 'text-white', 'shadow-xs');
+                btnStore.classList.remove('text-cream-200');
+                btnTeacher.classList.remove('bg-olive-500', 'text-white', 'shadow-xs');
+                btnTeacher.classList.add('text-cream-200');
+
+                teacherBanner.classList.add('hidden');
+                navigateTo(currentSection);
+            }
+        }
+
+        function navigateTo(sectionId) {
+            currentSection = sectionId;
+
+            // Update Desktop Tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('bg-white', 'text-forest-900', 'shadow-xs', 'font-semibold');
+                tab.classList.add('text-forest-700', 'font-medium');
+                const badge = tab.querySelector('span:first-child');
+                if (badge) {
+                    badge.classList.remove('bg-terracotta-500', 'text-white');
+                    badge.classList.add('bg-cream-300', 'text-forest-900');
+                }
+            });
+            const activeTab = document.getElementById(`nav-${sectionId}`);
+            if (activeTab) {
+                activeTab.classList.add('bg-white', 'text-forest-900', 'shadow-xs', 'font-semibold');
+                activeTab.classList.remove('text-forest-700', 'font-medium');
+                const badge = activeTab.querySelector('span:first-child');
+                if (badge) {
+                    badge.classList.add('bg-terracotta-500', 'text-white');
+                    badge.classList.remove('bg-cream-300', 'text-forest-900');
+                }
+            }
+
+            // Update Mobile Tabs
+            ['storefront', 'proposal', 'ip-portfolio', 'action-plan'].forEach(id => {
+                const mBtn = document.getElementById(`m-nav-${id}`);
+                if (mBtn) {
+                    if (id === sectionId) {
+                        mBtn.className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-900 text-white';
+                    } else {
+                        mBtn.className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-forest-800 border border-cream-300';
+                    }
+                }
+            });
+
+            if (currentMode === 'teacher') {
+                const targetEl = document.getElementById(`section-${sectionId}`);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                document.querySelectorAll('.deliverable-section').forEach(sec => {
+                    sec.classList.add('hidden');
+                });
+                const targetEl = document.getElementById(`section-${sectionId}`);
+                if (targetEl) {
+                    targetEl.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        }
+
+        // 4. Interactive Sauce Jar Changer & Demo Checkout
+        let selectedScent = 'ซอสผัดไทยมะขามเปียกโบราณ (Tamarind Pad Thai Sauce)';
+
+        function selectScent(btn, fullName, line1, line2, liquidColor, auraColor, noteText) {
+            selectedScent = fullName;
+
+            // Update active button styling
+            document.querySelectorAll('.scent-btn').forEach(b => {
+                b.classList.remove('border-2', 'border-forest-900', 'bg-white', 'text-forest-900', 'shadow-2xs');
+                b.classList.add('border', 'border-cream-300', 'bg-white/80', 'text-forest-700');
+            });
+            btn.classList.remove('border', 'border-cream-300', 'bg-white/80', 'text-forest-700');
+            btn.classList.add('border-2', 'border-forest-900', 'bg-white', 'text-forest-900', 'shadow-2xs');
+
+            // Update SVG Sauce Jar Liquid, Aura & Label Text
+            document.getElementById('svg-liquid').setAttribute('fill', liquidColor);
+            document.getElementById('svg-aura').setAttribute('fill', auraColor);
+            document.getElementById('svg-label-title').textContent = line1;
+            document.getElementById('svg-label-sub').textContent = line2;
+            document.getElementById('selected-scent-note').textContent = noteText;
+        }
+
+        function openOrderModal() {
+            document.getElementById('modal-scent-display').textContent = `สูตรที่เลือก: ${selectedScent}`;
+            updateModalPrice();
+            document.getElementById('demo-order-form').classList.remove('hidden');
+            document.getElementById('demo-order-success').classList.add('hidden');
+            
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateModalPrice() {
+            const qty = parseInt(document.getElementById('cust-qty').value || '1', 10);
+            const total = qty * 249;
+            document.getElementById('modal-total-price').textContent = `฿${total.toLocaleString()}`;
+        }
+
+        function submitDemoOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const qty = parseInt(document.getElementById('cust-qty').value, 10);
+            const payment = document.getElementById('cust-payment').value;
+            const address = document.getElementById('cust-address').value;
+            const total = (qty * 249).toLocaleString();
+            const orderCode = 'RTC-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('order-receipt-box').innerHTML = `
+                <div class="flex justify-between border-b border-cream-200 pb-2">
+                    <span class="text-olive-700">หมายเลขคำสั่งซื้อจำลอง:</span>
+                    <span class="font-bold text-terracotta-700">${orderCode}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-olive-700">สินค้า:</span>
+                    <span class="font-semibold text-forest-900">RosThai Craft Artisanal Sauce 250g (x${qty})</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-olive-700">สูตรซอส/เครื่องแกง:</span>
+                    <span class="text-forest-900 font-medium text-right max-w-[60%]">${selectedScent}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-olive-700">ชื่อผู้รับ:</span>
+                    <span class="text-forest-900">${name} (${phone})</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-olive-700">ที่อยู่จัดส่ง:</span>
+                    <span class="text-forest-900 text-right max-w-[60%]">${address}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-olive-700">ช่องทางชำระเงิน:</span>
+                    <span class="text-forest-900">${payment}</span>
+                </div>
+                <div class="flex justify-between border-t border-cream-200 pt-2 text-sm">
+                    <span class="font-bold text-forest-900">ยอดชำระสุทธิ:</span>
+                    <span class="font-bold text-olive-700">฿${total}</span>
+                </div>
+            `;
+
+            document.getElementById('demo-order-form').classList.add('hidden');
+            document.getElementById('demo-order-success').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderIPCards('all');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
